@@ -24,6 +24,30 @@
           "value": "该形式化命题从第一个素数起，对每对相邻素数规定严格比较，可直接作为全称证明或构造反例的目标。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean 的 n = 0 对应正文 k = 1，比较 √3 < 2，等价于 3 < 4。此时两个指数分母为 2 和 1，后续下标的分母也均为正。",
+        "correspondence": {
+          "conclusion": "数学下标 k + 1 的素数取 k + 1 次方根，严格小于数学下标 k 的素数取 k 次方根。",
+          "correspondence": "取 k = n + 1 后，Nat.nth 的两个位置 n 和 n + 1 对应 pₖ 和 pₖ₊₁，实指数分母分别是 n + 1 和 n + 2，正好等于 k 和 k + 1。左右两边与原题同向。",
+          "definitions": "pₖ 是从 2 起递增排列的第 k 个素数。Lean 在自然数上枚举满足 Nat.Prime 的所有数，再将选中的素数嵌入实数，用 Real.rpow 取正实数方根。",
+          "hypotheses": "数学下标 k 是正整数，Lean 下标 n 是任意自然数。双射 k = n + 1 吸收了下标的正性条件，素数性由枚举谓词给出。",
+          "reviewer": "site-review-gi8n84ste5qCObLdhHxW2EBNpvtcQYzUDNzfomO-mzI",
+          "scope": "冻结命题回答 PrimePuzzles 第 1 问。第 2 问另征求在猜想成立前提下关于素数的结果。管理详情以 conjecture 和 open-question 登记原问。",
+          "source_statement": "PrimePuzzles 第 30 号猜想开篇提出第 n 个素数的 n 次方根随 n 增大而下降。第 1 问征求证明或否证。Visser 2019 的猜想 1 明写严格比较，从数学下标 1 起。"
+        },
+        "dependencies": "冻结 Target.lean 导入 Mathlib，使用自然数的 Nat.nth、Nat.Prime 及到 ℝ 的标准强制转换，并使用 Real.rpow 和实数严格序。上游 Formal Conjectures 声明仅供静态语义对照。",
+        "domains": "量词域为 ℕ，素数以自然数枚举，比较值和指数均为 ℝ。因所有素数至少为 2，实数幂在正底数上与通常方根一致。",
+        "evidence": {
+          "audit_sha256": "9358e003f59874950447ec97cd0b216567818a90d6fb5fbee3b567de17630214",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9b9dcb2b1f1b08a049b42230d3bc7c6826be0b8ec869af9b247ebc89baf1124"
+        },
+        "nonvacuity": "自然数域包含 0，素数集无穷，任意 n 和 n + 1 都能选到素数。比较是每个下标直接承担的结论。在线性实数序中，发现后一项大于或等于前一项即可否证全称命题。",
+        "preparer": "site-publication-b46663bade90cf8f08192c085c165b2d4aa07865",
+        "reviewer": "site-review-gi8n84ste5qCObLdhHxW2EBNpvtcQYzUDNzfomO-mzI",
+        "source_sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7",
+        "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
+      },
       "source": {
         "authors": [
           "Farideh Firoozbakht"
@@ -34,7 +58,7 @@
         "revision": "b46663bade90cf8f08192c085c165b2d4aa07865",
         "sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
     }
   }
