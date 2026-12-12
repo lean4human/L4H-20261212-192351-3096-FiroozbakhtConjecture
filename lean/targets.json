@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192351-3096-FiroozbakhtConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, does the inequality $p_{n+1}^{1/(n+1)} < p_n^{1/n}$ hold?",
+          "title": "Firoozbakht’s conjecture on the strict decrease of nth roots of primes",
+          "value": "The formal statement fixes both the first prime and the strict comparison for every consecutive pair. It provides a precise target for a universal proof or a counterexample."
+        },
+        "zh": {
+          "statement": "是否对每个整数 $n\\ge 1$，都有 $p_{n+1}^{1/(n+1)} < p_n^{1/n}$？",
+          "title": "Firoozbakht 猜想：第 n 个素数的 n 次方根严格递减",
+          "value": "该形式化命题从第一个素数起，对每对相邻素数规定严格比较，可直接作为全称证明或构造反例的目标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Farideh Firoozbakht"
+        ],
+        "locator": "PrimePuzzles, Conjecture 30, opening conjecture and Question 1. Visser, Mathematics 7 (2019), article 691, page 1, Conjecture 1.",
+        "path": "README.md",
+        "prior_credit": "Farideh Firoozbakht posed the conjecture in 1982. Carlos Rivera recorded it as PrimePuzzles Conjecture 30. Alexei Kourbatov verified a finite range and proved conditional bounds. Matt Visser verified a larger range and later established analogues for other sequences.",
+        "revision": "4941bda197a9db6222e7852a3dbfd4a4a0911e08",
+        "sha256": "a240b3aea1a191dc8e45a966e8d10062662d0f40442d79401925a5104f8e1d02"
+      },
+      "state": "preparing",
+      "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
+    }
+  }
 }
