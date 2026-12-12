@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$,",
+      "id": "positive-indices",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_n$ for the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime (n + 1) : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p_{n+1}^{1/(n+1)} < p_n^{1/n}$",
+      "id": "strict-real-root-comparison",
+      "lean_fragment": "Real.rpow (Nat.nth Nat.Prime (n + 1) : ℝ) (1 / ((n : ℝ) + 2)) <\n    Real.rpow (Nat.nth Nat.Prime n : ℝ) (1 / ((n : ℝ) + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b46663bade90cf8f08192c085c165b2d4aa07865",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target turns the question into a single proposition about every consecutive pair of primes, starting with two and three. A proof establishes the decrease at every step, and a pair where the comparison fails supplies a disproof.",
+      "credit": "Farideh Firoozbakht recalled first thinking of the conjecture in 1982. Carlos Rivera recorded it in PrimePuzzles in 2002. Alexei Kourbatov proved prime-gap implications and verified a finite range. Matt Visser extended that verification and proved related theorems for averages of primes and for Chebyshev theta values.",
+      "motivation": "The primes increase while the exponent shrinks. The conjecture asks whether the shrinking exponent always makes the resulting value smaller. Large gaps between consecutive primes put this prediction to the test.",
+      "statement": "For every integer $n\\ge 1$, does the inequality $p_{n+1}^{1/(n+1)} < p_n^{1/n}$ hold?",
+      "title": "Firoozbakht’s conjecture on the strict decrease of nth roots of primes"
+    },
+    "zh": {
+      "contribution": "Lean 目标从二和三开始，对每对相邻素数作同一种比较。证明该命题即可确立每一步的严格下降，找出一对不满足比较的相邻素数即可否证。",
+      "credit": "Farideh Firoozbakht 自述于 1982 年想到该猜想。Carlos Rivera 于 2002 年将其编入 PrimePuzzles。Alexei Kourbatov 给出素数间隔的条件性结论并验证了有限范围。Matt Visser 扩大了验证范围，并证明了素数前缀算术平均值和切比雪夫函数取值的类似定理。",
+      "motivation": "相邻素数逐个增大，取根的次数也随之增大。猜想问后者是否总能使所得的方根严格下降。间隔较大的相邻素数尤其值得检验。",
+      "statement": "是否对每个整数 $n\\ge 1$，都有 $p_{n+1}^{1/(n+1)} < p_n^{1/n}$？",
+      "title": "Firoozbakht 猜想：第 n 个素数的 n 次方根严格递减"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192351-3096-FiroozbakhtConjecture",
+  "review_scope": {
+    "boundary_cases": "Lean 的 n = 0 对应正文 k = 1，比较 √3 < 2，等价于 3 < 4。此时两个指数分母为 2 和 1，后续下标的分母也均为正。",
+    "correspondence": {
+      "conclusion": "数学下标 k + 1 的素数取 k + 1 次方根，严格小于数学下标 k 的素数取 k 次方根。",
+      "correspondence": "取 k = n + 1 后，Nat.nth 的两个位置 n 和 n + 1 对应 pₖ 和 pₖ₊₁，实指数分母分别是 n + 1 和 n + 2，正好等于 k 和 k + 1。左右两边与原题同向。",
+      "definitions": "pₖ 是从 2 起递增排列的第 k 个素数。Lean 在自然数上枚举满足 Nat.Prime 的所有数，再将选中的素数嵌入实数，用 Real.rpow 取正实数方根。",
+      "hypotheses": "数学下标 k 是正整数，Lean 下标 n 是任意自然数。双射 k = n + 1 吸收了下标的正性条件，素数性由枚举谓词给出。",
+      "reviewer": "site-review-gi8n84ste5qCObLdhHxW2EBNpvtcQYzUDNzfomO-mzI",
+      "scope": "冻结命题回答 PrimePuzzles 第 1 问。第 2 问另征求在猜想成立前提下关于素数的结果。管理详情以 conjecture 和 open-question 登记原问。",
+      "source_statement": "PrimePuzzles 第 30 号猜想开篇提出第 n 个素数的 n 次方根随 n 增大而下降。第 1 问征求证明或否证。Visser 2019 的猜想 1 明写严格比较，从数学下标 1 起。"
+    },
+    "dependencies": "冻结 Target.lean 导入 Mathlib，使用自然数的 Nat.nth、Nat.Prime 及到 ℝ 的标准强制转换，并使用 Real.rpow 和实数严格序。上游 Formal Conjectures 声明仅供静态语义对照。",
+    "domains": "量词域为 ℕ，素数以自然数枚举，比较值和指数均为 ℝ。因所有素数至少为 2，实数幂在正底数上与通常方根一致。",
+    "nonvacuity": "自然数域包含 0，素数集无穷，任意 n 和 n + 1 都能选到素数。比较是每个下标直接承担的结论。在线性实数序中，发现后一项大于或等于前一项即可否证全称命题。",
+    "preparer": "site-publication-b46663bade90cf8f08192c085c165b2d4aa07865",
+    "reviewer": "site-review-gi8n84ste5qCObLdhHxW2EBNpvtcQYzUDNzfomO-mzI",
+    "source_sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7",
+    "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Farideh Firoozbakht"
+    ],
+    "locator": "PrimePuzzles, Conjecture 30, opening conjecture and Question 1. Visser, Mathematics 7 (2019), article 691, page 1, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Farideh Firoozbakht posed the conjecture in 1982. Carlos Rivera recorded it as PrimePuzzles Conjecture 30. Alexei Kourbatov verified a finite range and proved conditional bounds. Matt Visser verified a larger range and later established analogues for other sequences.",
+    "revision": "b46663bade90cf8f08192c085c165b2d4aa07865",
+    "sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7"
+  },
+  "source_digest": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7",
+  "sources": {
+    "README.md": {
+      "sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ,\n  Real.rpow (Nat.nth Nat.Prime (n + 1) : ℝ) (1 / ((n : ℝ) + 2)) <\n    Real.rpow (Nat.nth Nat.Prime n : ℝ) (1 / ((n : ℝ) + 1))\n)\n",
+    "state": "preparing",
+    "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
+  },
+  "target_id": "proposition"
+}
