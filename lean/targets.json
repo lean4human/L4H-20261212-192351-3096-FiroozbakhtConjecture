@@ -31,8 +31,8 @@
         "locator": "PrimePuzzles, Conjecture 30, opening conjecture and Question 1. Visser, Mathematics 7 (2019), article 691, page 1, Conjecture 1.",
         "path": "README.md",
         "prior_credit": "Farideh Firoozbakht posed the conjecture in 1982. Carlos Rivera recorded it as PrimePuzzles Conjecture 30. Alexei Kourbatov verified a finite range and proved conditional bounds. Matt Visser verified a larger range and later established analogues for other sequences.",
-        "revision": "4941bda197a9db6222e7852a3dbfd4a4a0911e08",
-        "sha256": "a240b3aea1a191dc8e45a966e8d10062662d0f40442d79401925a5104f8e1d02"
+        "revision": "b46663bade90cf8f08192c085c165b2d4aa07865",
+        "sha256": "8a88cc31e74608eb7effc81d35a51df885bc748425a13f50984d1813fc0f9bf7"
       },
       "state": "preparing",
       "target_digest": "917210d29b4a5db895d78bca97dd74e7817924153ca59a42097efc9d20203819"
